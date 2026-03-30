@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 2 - Operator Calculator</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 30px; line-height: 1.6; }
+        .calc-card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; width: 300px; box-shadow: 2px 2px 10px #eee; }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; display: block; box-sizing: border-box; }
+        .result { font-size: 1.2em; color: #2c3e50; font-weight: bold; background: #ecf0f1; padding: 10px; border-radius: 4px; }
+    </style>
+</head>
+<body ng-app="" ng-init="n1=0; n2=0; op='+'">
+
+    <div class="calc-card">
+        <h2>Simple Calculator</h2>
+        
+        <label>Number 1:</label>
+        <input type="number" ng-model="n1">
+
+        <label>Operator:</label>
+        <select ng-model="op">
+            <option value="+">Addition (+)</option>
+            <option value="-">Subtraction (-)</option>
+            <option value="*">Multiplication (*)</option>
+            <option value="/">Division (/)</option>
+        </select>
+
+        <label>Number 2:</label>
+        <input type="number" ng-model="n2">
+
+        <hr>
+
+        <div class="result">
+            Result: 
+            <span ng-if="op == '+'">{{n1 + n2}}</span>
+            <span ng-if="op == '-'">{{n1 - n2}}</span>
+            <span ng-if="op == '*'">{{n1 * n2}}</span>
+            <span ng-if="op == '/'">{{n2 != 0 ? (n1 / n2) : 'Error (Div by 0)'}}</span>
+        </div>
+    </div>
+
+</body>
+</html>

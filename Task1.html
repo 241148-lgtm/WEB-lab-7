@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 1 - Student Info</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-app=""> <h2>Student Information Form</h2>
+    
+    <div>
+        <label>Name:</label>
+        <input type="text" ng-model="stuName" placeholder="Enter Name">
+        <br><br>
+        
+        <label>Roll Number:</label>
+        <input type="text" ng-model="stuRoll" placeholder="Enter Roll Number">
+        <br><br>
+        
+        <label>Department:</label>
+        <input type="text" ng-model="stuDept" placeholder="Enter Department">
+    </div>
+
+    <hr>
+
+    <h3>Live Preview:</h3>
+    <p><b>Name:</b> {{stuName}}</p>
+    <p><b>Roll Number:</b> {{stuRoll}}</p>
+    <p><b>Department:</b> {{stuDept}}</p>
+
+</body>
+</html>

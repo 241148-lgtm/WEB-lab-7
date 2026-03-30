@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 7 - Show/Hide Password</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 40px; }
+        .password-container { 
+            background: #fff; padding: 20px; border: 1px solid #ddd; 
+            border-radius: 8px; width: 300px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        input[type="text"], input[type="password"] { 
+            width: 100%; padding: 10px; margin-bottom: 15px; 
+            border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+        }
+        label { font-size: 14px; cursor: pointer; color: #555; }
+        .status-box { margin-top: 15px; font-size: 13px; color: #888; }
+    </style>
+</head>
+<body ng-app="" ng-init="showPassword=false">
+
+    <div class="password-container">
+        <h3>Secure Input</h3>
+        
+        <input type="{{ showPassword ? 'text' : 'password' }}" 
+               ng-model="passValue" 
+               placeholder="Enter your password">
+
+        <input type="checkbox" id="toggle" ng-model="showPassword">
+        <label for="toggle">Show Password</label>
+
+        <div class="status-box">
+            Password is currently: <b>{{ showPassword ? 'Visible' : 'Hidden' }}</b>
+        </div>
+    </div>
+
+</body>
+</html>
